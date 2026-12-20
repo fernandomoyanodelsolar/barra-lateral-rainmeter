@@ -1,7 +1,7 @@
 # Reserva la franja derecha de la pantalla principal para la barra lateral.
 # Usa el mecanismo oficial de Windows (AppBar), compatible con Windows + flechas.
+# El ancho se calcula igual que en BarraLateral.ini (150 px por cada 1152 de alto).
 # La franja se reserva solo mientras Rainmeter esta abierto.
-param([int]$Ancho = 150)
 
 $primero = $false
 $mutex = New-Object System.Threading.Mutex($true, 'BarraLateral_ReservarFranja', [ref]$primero)
@@ -30,13 +30,12 @@ public class Franja : Form
     [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();
 
     const int Nueva = 0, Quitar = 1, Consultar = 2, Ubicar = 3, Derecha = 2;
-    readonly int ancho, aviso, explorador;
+    readonly int aviso, explorador;
     readonly Timer reloj = new Timer();
     bool registrada, ubicando;
 
-    public Franja(int ancho)
+    public Franja()
     {
-        this.ancho = ancho;
         ShowInTaskbar = false;
         aviso = RegisterWindowMessage("BarraLateralFranja");
         explorador = RegisterWindowMessage("TaskbarCreated");
@@ -88,6 +87,7 @@ public class Franja : Form
         try
         {
             var b = Screen.PrimaryScreen.Bounds;
+            int ancho = (int)Math.Round(150.0 * Screen.PrimaryScreen.WorkingArea.Height / 1152);
             var d = Datos();
             d.rc.Left = b.Right - ancho; d.rc.Top = b.Top; d.rc.Right = b.Right; d.rc.Bottom = b.Bottom;
             SHAppBarMessage(Consultar, ref d);
@@ -97,12 +97,21 @@ public class Franja : Form
         finally { ubicando = false; }
     }
 
+    // Cambio la resolucion o el monitor principal: la skin recalcula su tamano.
+    void CambioPantalla()
+    {
+        Colocar();
+        foreach (Process x in Process.GetProcessesByName("Rainmeter"))
+            using (x)
+                try { Process.Start(x.MainModule.FileName, "!Refresh BarraLateral").Dispose(); } catch { }
+    }
+
     protected override void WndProc(ref Message m)
     {
         if (aviso != 0 && m.Msg == aviso) { if (m.WParam.ToInt64() == 1) Colocar(); return; }
         if (explorador != 0 && m.Msg == explorador) { registrada = false; Revisar(); }   // se reinicio el Explorador
         base.WndProc(ref m);
-        if (m.Msg == 0x7E && IsHandleCreated) BeginInvoke(new MethodInvoker(Colocar));     // cambio la resolucion
+        if (m.Msg == 0x7E && IsHandleCreated) BeginInvoke(new MethodInvoker(CambioPantalla));
     }
 
     protected override void Dispose(bool disposing)
@@ -114,6 +123,6 @@ public class Franja : Form
 '@
 
 [void][Franja]::SetProcessDPIAware()
-$franja = New-Object Franja $Ancho
+$franja = New-Object Franja
 try { [System.Windows.Forms.Application]::Run() }
 finally { $franja.Dispose(); $mutex.ReleaseMutex() }

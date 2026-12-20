@@ -1,51 +1,75 @@
 # Barra lateral para Rainmeter
 
-Barra de monitoreo vertical, siempre visible en el lado derecho de la pantalla.
+<img src="vista-previa.png" align="right" width="150" alt="Vista previa / Preview">
 
-![Vista previa](vista-previa.png)
+**[English below](#english)**
 
-## Qué muestra
+Barra de monitoreo vertical para Windows, siempre visible en el borde derecho de la pantalla. **No tapa tus ventanas y respeta Windows + flechas.**
 
-- **CPU, RAM y gráficos (GPU):** porcentaje de uso, con medidor circular y gráfico de historial.
-- **Espacio en disco:** porcentaje ocupado de la unidad C:, con los GB usados y libres.
-- El círculo se pone rojo desde el 90 %.
-- **Red:** velocidad de bajada y de subida, cada una con su gráfico.
+### Qué muestra
 
-## Instalación
+- **CPU, RAM y GPU:** porcentaje de uso, con medidor circular e historial.
+- **Espacio en disco:** porcentaje ocupado, con los GB usados y libres.
+- **Red:** velocidad de bajada y de subida, con historial.
+- Los círculos se ponen rojos desde el 90 %.
 
-1. Instala [Rainmeter](https://www.rainmeter.net/) o ejecuta `winget install Rainmeter.Rainmeter`.
-2. Copia la carpeta `BarraLateral` a la carpeta de skins de Rainmeter. Normalmente es `Documentos\Rainmeter\Skins`.
-3. Cierra Rainmeter y agrega esto a `%APPDATA%\Rainmeter\Rainmeter.ini`:
+### Instalación
 
-   ```ini
-   [BarraLateral]
-   Active=1
-   WindowX=1770
-   WindowY=0
-   AlwaysOnTop=1
-   Draggable=0
-   SnapEdges=0
-   KeepOnScreen=1
-   ```
-
-4. Abre Rainmeter.
-5. Ejecuta `reservar-franja.ps1` para que las ventanas no queden debajo de la barra:
+1. Instala [Rainmeter](https://www.rainmeter.net/) (`winget install Rainmeter.Rainmeter`) y ábrelo una vez.
+2. Descarga este proyecto (**Code > Download ZIP**) y descomprímelo.
+3. Abre PowerShell en esa carpeta y ejecuta:
 
    ```powershell
-   powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "RUTA\BarraLateral\reservar-franja.ps1"
+   powershell -ExecutionPolicy Bypass -File .\instalar.ps1
    ```
 
-   Para que se abra con Windows, crea un acceso directo con ese comando en la carpeta que se abre con `shell:startup`.
+Para quitarla, agrega `-Quitar` al mismo comando.
 
-El script queda en segundo plano y reserva la franja mientras Rainmeter está abierto. No uses la opción `DesktopWorkArea` de Rainmeter para esto: en Windows 11 impide acoplar ventanas con Windows + flechas.
+### Cómo funciona
 
-## Otras resoluciones
+- La barra se adapta al alto de la pantalla principal. El diseo base es de 150 × 1152 píxeles.
+- `reservar-franja.ps1` queda en segundo plano y reserva el espacio con el mecanismo oficial de Windows (AppBar). La opción `DesktopWorkArea` de Rainmeter también reserva espacio, pero en mis pruebas con Windows 11 impedía acoplar ventanas con Windows + flechas.
+- El instalador crea un acceso directo para que ese script se abra con Windows. No necesita permisos de administrador.
+- Para que la barra aparezca al encender el equipo, Rainmeter también debe iniciarse con Windows.
+- El idioma y la unidad de disco se cambian al inicio de `BarraLateral.ini`.
 
-Los valores están pensados para una pantalla de 1920 × 1200 al 100 % de escala, con una barra de tareas de 48 píxeles. Para otra pantalla:
+Probada con Rainmeter 5.0 en Windows 11, con la barra de tareas abajo y escala del 100 %.
 
-- `WindowX` = ancho de la pantalla − 150
-- El alto de la barra (1152) y la posición de cada panel se cambian en `BarraLateral.ini`.
+---
 
-## Requisitos
+## English
 
-Windows 10 u 11 y Rainmeter. Probado con Rainmeter 5.0 en Windows 11.
+A vertical system monitor for Windows that stays visible on the right edge of your screen. **It doesn't cover your windows, and Win + arrow snapping keeps working.**
+
+### What it shows
+
+- **CPU, RAM and GPU:** usage percentage with a ring gauge and history.
+- **Disk space:** percentage used, plus GB used and free.
+- **Network:** download and upload speed with history.
+- Rings turn red at 90%.
+
+### Install
+
+1. Install [Rainmeter](https://www.rainmeter.net/) (`winget install Rainmeter.Rainmeter`) and open it once.
+2. Download this project (**Code > Download ZIP**) and unzip it.
+3. Open PowerShell in that folder and run:
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\instalar.ps1 -Idioma en
+   ```
+
+To uninstall, run `powershell -ExecutionPolicy Bypass -File .\instalar.ps1 -Quitar`.
+
+### How it works
+
+- The bar scales to the height of your main display. The base design is 150 × 1152 pixels.
+- `reservar-franja.ps1` runs in the background and reserves the space using the official Windows AppBar mechanism. Rainmeter's own `DesktopWorkArea` option also reserves space, but in my Windows 11 tests it broke Win + arrow snapping.
+- The installer adds a startup shortcut for that script. No administrator rights needed.
+- For the bar to appear when you turn on your PC, Rainmeter must also start with Windows.
+- Language and disk drive are set at the top of `BarraLateral.ini`.
+
+Tested with Rainmeter 5.0 on Windows 11, with the taskbar at the bottom and 100% scaling.
+
+## Licencia / License
+
+[MIT](LICENSE)
