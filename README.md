@@ -27,7 +27,7 @@ Para quitarla, agrega `-Quitar` al mismo comando.
 
 ### Cómo funciona
 
-- La barra se adapta al alto de la pantalla principal. El diseo base es de 150 × 1152 píxeles.
+- La barra se adapta al alto de la pantalla principal. El diseño base es de 150 × 1152 píxeles.
 - `reservar-franja.ps1` queda en segundo plano y reserva el espacio con el mecanismo oficial de Windows (AppBar). La opción `DesktopWorkArea` de Rainmeter también reserva espacio, pero en mis pruebas con Windows 11 impedía acoplar ventanas con Windows + flechas.
 - El instalador crea un acceso directo para que ese script se abra con Windows. No necesita permisos de administrador.
 - Para que la barra aparezca al encender el equipo, Rainmeter también debe iniciarse con Windows.
