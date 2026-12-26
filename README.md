@@ -29,6 +29,7 @@ Para quitarla, agrega `-Quitar` al mismo comando.
 
 - La barra se adapta al alto de la pantalla principal. El diseño base es de 150 × 1152 píxeles.
 - `reservar-franja.ps1` queda en segundo plano y reserva el espacio con el mecanismo oficial de Windows (AppBar). La opción `DesktopWorkArea` de Rainmeter también reserva espacio, pero en mis pruebas con Windows 11 impedía acoplar ventanas con Windows + flechas.
+- La barra se oculta sola mientras una ventana ocupa toda la pantalla principal (presentaciones, videos, juegos) y reaparece al terminar.
 - El instalador crea un acceso directo para que ese script se abra con Windows. No necesita permisos de administrador.
 - Para que la barra aparezca al encender el equipo, Rainmeter también debe iniciarse con Windows.
 - El idioma y la unidad de disco se cambian al inicio de `BarraLateral.ini`.
@@ -64,6 +65,7 @@ To uninstall, run `powershell -ExecutionPolicy Bypass -File .\instalar.ps1 -Quit
 
 - The bar scales to the height of your main display. The base design is 150 × 1152 pixels.
 - `reservar-franja.ps1` runs in the background and reserves the space using the official Windows AppBar mechanism. Rainmeter's own `DesktopWorkArea` option also reserves space, but in my Windows 11 tests it broke Win + arrow snapping.
+- The bar hides itself while a window fills the whole main display (slideshows, videos, games) and comes back afterwards.
 - The installer adds a startup shortcut for that script. No administrator rights needed.
 - For the bar to appear when you turn on your PC, Rainmeter must also start with Windows.
 - Language and disk drive are set at the top of `BarraLateral.ini`.
